@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@media screen {
+  body {
+    background-color: #f1f5f9;
+  }
+  .page-break {
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+    padding-top: 3rem;
+    border-top: 2px dashed #94a3b8;
+    position: relative;
+  }
+  .page-break::before {
+    content: '✂ --- BATAS HALAMAN --- ✂';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 2px 16px;
+    color: #64748b;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    border: 1px dashed #94a3b8;
+    border-radius: 4px;
+  }
+}
+
+@media print {
+  body {
+    background-color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .document-container {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: auto !important;
+  }
+}
