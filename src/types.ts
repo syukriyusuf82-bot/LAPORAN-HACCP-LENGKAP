@@ -21,12 +21,27 @@ export interface ProductCategory {
   products: ProductItem[];
 }
 
-export interface HazardItem {
+export interface FlowchartItem {
   id: string;
-  process: string;
+  title: string;
+  images: (string | null)[];
+}
+
+export interface HazardRow {
+  id: string;
+  step: string;
+  material: string;
+  category: string;
   hazard: string;
   cause: string;
+  probability: string;
+  severity: string;
   significance: string;
+  p1: string;
+  p2: string;
+  p3: string;
+  p4: string;
+  result: string; // CCP / Bukan CCP
   action: string;
 }
 
@@ -36,7 +51,13 @@ export interface TeamMember {
   name: string;
 }
 
-export interface CCPPlanItem {
+export interface HazardTableData {
+  id: string;
+  title: string;
+  rows: HazardRow[];
+}
+
+export interface CCPPlanRow {
   id: string;
   step: string;
   hazard: string;
@@ -47,6 +68,13 @@ export interface CCPPlanItem {
   verification: string;
   documentation: string;
 }
+
+export interface CCPPlanTableData {
+  id: string;
+  title: string;
+  rows: CCPPlanRow[];
+}
+
 
 export interface HazardIdItem {
   id: string;
@@ -75,4 +103,62 @@ export interface TOCItem {
   id: string;
   title: string;
   page: string;
+}
+
+export interface P1Row {
+  id: string;
+  step: string;
+  category: string;
+  hazard: string;
+  source: string;
+  prob: string;
+  sev: string;
+  sig: string;
+  control: string;
+}
+
+export interface P1Table {
+  id: string;
+  title: string;
+  rows: P1Row[];
+}
+
+export interface P2Row {
+  id: string;
+  step: string;
+  category: string;
+  hazard: string;
+  q1: string;
+  q2: string;
+  q3: string;
+  q4: string;
+  isCCP: string;
+}
+
+export interface P2Table {
+  id: string;
+  title: string;
+  rows: P2Row[];
+}
+
+export interface P3Row {
+  id: string;
+  ccp: string;
+  hazard: string;
+  control: string;
+  criticalLimit: string;
+  monitoringWhat: string;
+  monitoringWhere: string;
+  monitoringWhen: string;
+  monitoringWho: string;
+  monitoringHow: string;
+  correctiveAction: string;
+  verification: string;
+  records: string;
+}
+
+export interface P3Table {
+  id: string;
+  title: string;
+  rows: P3Row[];
 }

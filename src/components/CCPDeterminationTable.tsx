@@ -1,4 +1,5 @@
 import React from 'react';
+import { Section } from "./Section";
 import { Plus, Trash2 } from 'lucide-react';
 import { CCPDetItem } from '../types';
 import { AutoResizingTextarea } from './AutoResizingTextarea';
@@ -28,7 +29,7 @@ export function CCPDeterminationTable({ ccpDets, setCCPDets }: Props) {
   };
 
   return (
-    <div className="mt-12 page-break">
+    <Section>
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-xl font-bold text-gray-900">PENETAPAN CCP (P2)</h2>
         <button onClick={addItem} className="no-print flex items-center gap-2 px-3 py-1.5 bg-blue-50 text-blue-600 rounded">
@@ -36,8 +37,8 @@ export function CCPDeterminationTable({ ccpDets, setCCPDets }: Props) {
         </button>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse border border-gray-300 text-sm">
+      <div className="w-full">
+        <table className="w-full border-collapse border border-gray-300 text-sm table-fixed break-words">
           <thead>
             <tr className="bg-gray-100">
               <th className="border border-gray-300 px-2 py-2 w-48">Bahan/Tahap Proses</th>
@@ -70,6 +71,6 @@ export function CCPDeterminationTable({ ccpDets, setCCPDets }: Props) {
           </tbody>
         </table>
       </div>
-    </div>
+    </Section>
   );
 }

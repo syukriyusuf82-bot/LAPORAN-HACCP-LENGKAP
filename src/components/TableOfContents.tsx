@@ -1,4 +1,5 @@
 import React from 'react';
+import { Section } from "./Section";
 import { RefreshCw, Trash2, Plus } from 'lucide-react';
 import { TOCItem } from '../types';
 
@@ -22,7 +23,7 @@ export function TableOfContents({ tocItems, setTocItems, onRefresh }: Props) {
   };
 
   return (
-    <div className="mt-12 page-break">
+    <Section>
       <div className="flex justify-between items-center mb-8 no-print">
         <h2 className="text-2xl font-bold uppercase">Daftar Isi</h2>
         <div className="flex gap-2">
@@ -68,6 +69,6 @@ export function TableOfContents({ tocItems, setTocItems, onRefresh }: Props) {
           </div>
         )}
       </div>
-    </div>
+    </Section>
   );
 }

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Section } from "./Section";
 import { Plus, Trash2 } from 'lucide-react';
 import { ProductCategory, ProductItem } from '../types';
 import { AutoResizingTextarea } from './AutoResizingTextarea';
@@ -13,6 +14,32 @@ interface Props {
 }
 
 export function ProductCategorySection({ category, categoryIndex, updateCategory, removeCategory }: Props) {
+  const [isGenerating, setIsGenerating] = useState<Record<string, boolean>>({});
+
+  const generateDetails = async (product: ProductItem) => {
+    if (!product.name) {
+      alert('Silakan isi nama produk terlebih dahulu');
+      return;
+    }
+    setIsGenerating(prev => ({ ...prev, [product.id]: true }));
+    try {
+      const res = await fetch('/api/generate-product', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productName: product.name, imageBase64: product.image })
+      });
+      if (!res.ok) throw new Error('Gagal generate');
+      const data = await res.json();
+      const newProducts = category.products.map(p => p.id === product.id ? { ...p, ...data } : p);
+      updateCategory(category.id, { ...category, products: newProducts });
+    } catch (error) {
+      console.error(error);
+      alert('Terjadi kesalahan saat generate otomatis');
+    } finally {
+      setIsGenerating(prev => ({ ...prev, [product.id]: false }));
+    }
+  };
+
   const addProduct = () => {
     const newProduct: ProductItem = {
       id: Date.now().toString(),
@@ -52,7 +79,7 @@ export function ProductCategorySection({ category, categoryIndex, updateCategory
   };
 
   return (
-    <div className="mt-8 page-break">
+    <Section className="mt-8">
       <div className="flex justify-between items-center mb-6 no-print group">
         <div className="flex-1 mr-4">
            <AutoResizingTextarea 
@@ -80,11 +107,19 @@ export function ProductCategorySection({ category, categoryIndex, updateCategory
         {category.products.map((product, pIndex) => (
           <div key={product.id} className="relative group">
             <div className="flex justify-between items-center mb-2">
-              <h3 className="font-bold text-lg">
-                {getAlphabetLetter(pIndex)}. {product.name || 'NAMA PRODUK'}
+              <h3 className="font-bold text-lg flex items-start gap-4 toc-anchor" data-toc-title={`${getAlphabetLetter(pIndex)}. ${product.name || "NAMA PRODUK"}`}>
+                <span className="w-6 shrink-0">{getAlphabetLetter(pIndex)}.</span>
+                <span>{product.name || 'NAMA PRODUK'}</span>
               </h3>
+              <button
+                onClick={() => generateDetails(product)}
+                disabled={isGenerating[product.id]}
+                className="opacity-0 group-hover:opacity-100 px-3 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50 bg-white border border-blue-200 rounded transition-all no-print disabled:opacity-50"
+                title="Isi otomatis dengan AI"
+              >
+                {isGenerating[product.id] ? 'Generating...' : '✨ Auto-Fill'}
+              </button>
               <button 
-                onClick={() => removeProduct(product.id)}
                 className="opacity-0 group-hover:opacity-100 p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-all no-print"
                 title="Hapus Produk"
               >
@@ -92,7 +127,7 @@ export function ProductCategorySection({ category, categoryIndex, updateCategory
               </button>
             </div>
             
-            <table className="w-full border-collapse border border-gray-400 text-sm">
+            <table className="w-full border-collapse border border-gray-400 text-sm table-fixed break-words">
               <thead>
                 <tr className="bg-gray-100">
                   <th className="border border-gray-400 px-4 py-2 w-12 text-center">No.</th>
@@ -219,6 +254,6 @@ export function ProductCategorySection({ category, categoryIndex, updateCategory
           <div className="text-center italic text-gray-500 py-8 no-print">Belum ada produk di kategori ini. Klik "Tambah Produk".</div>
         )}
       </div>
-    </div>
+    </Section>
   );
 }
